@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.historyarchiveproject.controller.RequestsController">
+    <top>
+        <CheckBox fx:id="pendingOnly" text="Show pending only" onAction="#onFilter">
+            <BorderPane.margin><Insets top="10" right="10" bottom="10" left="10"/></BorderPane.margin>
+        </CheckBox>
+    </top>
+    <center>
+        <ListView fx:id="requestList"/>
+    </center>
+    <bottom>
+        <VBox spacing="10">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <GridPane hgap="12" vgap="5">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="100"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="100"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Requester:" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="requesterNameLabel" text="-" wrapText="true" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Institution:" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <Label fx:id="institutionLabel" text="-" wrapText="true" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <Label text="Document:" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="requestDocumentLabel" text="Select a request" wrapText="true"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Fonds:" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <Label fx:id="requestFondsLabel" text="-" wrapText="true" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <Label text="Request date:" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="requestDateLabel" text="-" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Duration:" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <Label fx:id="durationLabel" text="-" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                <Label text="Status:" style="-fx-font-weight: bold;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <Label fx:id="statusLabel" text="-" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Access until:" style="-fx-font-weight: bold;" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                <Label fx:id="accessUntilLabel" text="-" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+                <Label fx:id="restorationNoteLabel" text="" wrapText="true"
+                       style="-fx-text-fill: #b00020; -fx-font-weight: bold;"
+                       GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.columnSpan="4"/>
+            </GridPane>
+            <HBox fx:id="decisionButtons" spacing="10">
+                <Button fx:id="approveButton" text="Approve" onAction="#onApprove"/>
+                <Button fx:id="denyButton" text="Deny" onAction="#onDeny"/>
+            </HBox>
+            <Label fx:id="feedbackLabel"/>
+        </VBox>
+    </bottom>
+</BorderPane>

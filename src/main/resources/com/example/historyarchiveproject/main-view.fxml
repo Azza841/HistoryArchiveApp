@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.historyarchiveproject.controller.MainController">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <Label fx:id="welcomeLabel"/>
+            <Label text="Role:" style="-fx-font-weight: bold;"/>
+            <Label fx:id="roleLabel"/>
+            <TextField fx:id="searchField" HBox.hgrow="ALWAYS"
+                       promptText="Search all fonds by title, era, origin or type..."
+                       onAction="#onSearch"/>
+            <Button text="Search" onAction="#onSearch"/>
+            <Button text="Log out" onAction="#onLogout"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE">
+            <Tab fx:id="documentsTab" text="Documents">
+                <BorderPane>
+                    <left>
+                        <VBox spacing="5" prefWidth="220">
+                            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                            <Label text="Fonds"/>
+                            <ListView fx:id="fondsList" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                    </left>
+                    <center>
+                        <VBox>
+                            <Label fx:id="listHeader" wrapText="true">
+                                <padding><Insets top="10" right="10" bottom="5" left="10"/></padding>
+                            </Label>
+                            <ListView fx:id="documentList" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                    </center>
+                    <bottom>
+                        <VBox spacing="10">
+                            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+                            <GridPane hgap="12" vgap="5">
+                                <columnConstraints>
+                                    <ColumnConstraints minWidth="70"/>
+                                    <ColumnConstraints hgrow="ALWAYS"/>
+                                    <ColumnConstraints minWidth="70"/>
+                                    <ColumnConstraints hgrow="ALWAYS"/>
+                                </columnConstraints>
+
+                                <Label text="Fonds:" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                                <Label fx:id="fondsNameLabel" text="-" wrapText="true" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                <Label text="Access:" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                                <Label fx:id="fondsAccessLabel" text="-" wrapText="true" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                                <Label text="Note:" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                                <Label fx:id="fondsNoteLabel" text="Select a fonds to see its details."
+                                       wrapText="true" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                                       GridPane.columnSpan="3"/>
+
+                                <Label text="Document:" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                                <Label fx:id="documentTitleLabel" text="Select a document" wrapText="true"
+                                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                <Label text="ID:" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                                <Label fx:id="documentIdLabel" text="-" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                                <Label text="Era:" style="-fx-font-weight: bold;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                                <Label fx:id="documentEraLabel" text="-" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                <Label text="Origin:" style="-fx-font-weight: bold;" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                                <Label fx:id="documentOriginLabel" text="-" wrapText="true" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+                                <Label text="Type:" style="-fx-font-weight: bold;" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                                <Label fx:id="documentTypeLabel" text="-" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                                <Label text="Condition:" style="-fx-font-weight: bold;" GridPane.rowIndex="4" GridPane.columnIndex="2"/>
+                                <Label fx:id="documentConditionLabel" text="-" GridPane.rowIndex="4" GridPane.columnIndex="3"/>
+
+                                <Label text="Restricted:" style="-fx-font-weight: bold;" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                                <Label fx:id="documentRestrictedLabel" text="-" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                                <Label fx:id="documentFondsFieldLabel" text="Fonds:"
+                                       style="-fx-font-weight: bold;" GridPane.rowIndex="5" GridPane.columnIndex="2"/>
+                                <Label fx:id="documentFondsLabel" text="-" wrapText="true"
+                                       GridPane.rowIndex="5" GridPane.columnIndex="3"/>
+                            </GridPane>
+                            <HBox fx:id="conservatorButtons" spacing="10">
+                                <Button text="Mark as needs restoration" onAction="#onNeedsRestoration"/>
+                                <Button text="Mark as restored" onAction="#onRestored"/>
+                            </HBox>
+                            <HBox fx:id="researcherButtons" spacing="10" alignment="CENTER_LEFT">
+                                <Label text="Duration (days):"/>
+                                <Spinner fx:id="durationSpinner" min="1" max="90" initialValue="14" editable="true"/>
+                                <Button text="Request access" onAction="#onRequestAccess"/>
+                            </HBox>
+                            <Label fx:id="statusLabel"/>
+                        </VBox>
+                    </bottom>
+                </BorderPane>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>

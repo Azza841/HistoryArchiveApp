@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.historyarchiveproject.controller.LoginController"
+      alignment="CENTER" spacing="10">
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <Label text="History Archive" styleClass="title"/>
+    <TextField fx:id="usernameField" promptText="Username"/>
+    <PasswordField fx:id="passwordField" promptText="Password" onAction="#onLogin"/>
+    <Button text="Log in" onAction="#onLogin" defaultButton="true"/>
+    <Label fx:id="errorLabel" styleClass="error"/>
+</VBox>

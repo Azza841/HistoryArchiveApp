@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.historyarchiveproject.controller.ManageFondsController">
+    <left>
+        <VBox spacing="5" prefWidth="320">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <Label text="Fonds"/>
+            <ListView fx:id="fondsList" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="130"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Name" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="nameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Biographical note" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextArea fx:id="noteArea" prefRowCount="5" wrapText="true"
+                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Access condition" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="accessField" promptText="Open" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button text="New" onAction="#onNew"/>
+                <Button text="Add" onAction="#onAdd"/>
+                <Button text="Update" onAction="#onUpdate"/>
+                <Button text="Delete" onAction="#onDelete"/>
+            </HBox>
+            <Label fx:id="statusLabel" wrapText="true"/>
+        </VBox>
+    </center>
+</BorderPane>

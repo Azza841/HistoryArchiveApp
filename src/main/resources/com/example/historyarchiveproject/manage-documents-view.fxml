@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.historyarchiveproject.controller.ManageDocumentsController">
+    <left>
+        <VBox spacing="5" prefWidth="320">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <Label text="Documents"/>
+            <ListView fx:id="documentList" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="10">
+            <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+            <GridPane hgap="10" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="100"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="ID" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="idField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Title" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="titleField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Fonds" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="fondsCombo" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Era" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="eraField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Origin" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="originField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Type" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="typeField" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Condition" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="conditionCombo" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                <CheckBox fx:id="restrictedCheck" text="Restricted" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button text="New" onAction="#onNew"/>
+                <Button text="Add" onAction="#onAdd"/>
+                <Button text="Update" onAction="#onUpdate"/>
+                <Button text="Delete" onAction="#onDelete"/>
+            </HBox>
+            <Label fx:id="statusLabel" wrapText="true"/>
+        </VBox>
+    </center>
+</BorderPane>
